@@ -54,6 +54,8 @@
       const active =
         route.page === "docs" && target === route.document;
 
+      link.classList.toggle("active", active);
+
       if (active) {
         link.setAttribute("aria-current", "page");
       } else {
@@ -151,6 +153,7 @@
 
   function renderRoute() {
     const route = getRoute();
+    let activeDocument = route.document;
 
     pageElements.forEach((element) => {
       element.hidden = element.dataset.page !== route.page;
@@ -167,13 +170,19 @@
       });
 
       if (!matchedDocument) {
+        activeDocument = "docs";
+
         docElements.forEach((element) => {
           element.hidden = element.dataset.doc !== "docs";
         });
       }
     }
 
-    updateNavigation(route);
+    updateNavigation({
+      ...route,
+      document: activeDocument
+    });
+
     closeMobileMenu();
 
     window.scrollTo({
