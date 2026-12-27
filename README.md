@@ -2,6 +2,8 @@
 
 Static website source for S7VEN.
 
+<img src="Assets/s7ven-logo.png" width="100%" alt="S7VEN - Your Private AI Companion">
+
 ## Structure
 
 - `index.html` — page structure and content
