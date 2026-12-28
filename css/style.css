@@ -2941,3 +2941,92 @@ body {
   min-width: 0;
   max-width: 100%;
 }
+/* ========================================
+   FIX: Next Update sejajar dengan tab lain
+======================================== */
+.update-page { max-width: none; }
+.update-hero { padding-top: 0; }
+
+/* ========================================
+   FIX: TABLET & MOBILE
+======================================== */
+.menu-toggle { display: none; }
+
+@media (max-width: 900px) {
+  .header-inner { gap: 10px; }
+  .menu-toggle { display: inline-flex; }
+  .desktop-cta { display: none; }
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 6px 20px 14px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border-strong);
+    max-height: calc(100dvh - 110px);
+    overflow-y: auto;
+  }
+  .main-nav.open { display: flex; }
+  .main-nav a { padding: 12px 0; }
+
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 20px; min-height: 0; }
+  .hero-copy, .hero-visual { min-width: 0; }
+  .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .screenshot-grid { grid-template-columns: minmax(0, 1fr); }
+
+  .docs-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .docs-sidebar {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .docs-sidebar > .eyebrow { grid-column: 1 / -1; margin: 0; }
+  .docs-content { min-width: 0; }
+  .docs-content article { min-height: 0; }
+}
+
+@media (max-width: 600px) {
+  .container { width: calc(100% - 32px); }
+  .section { padding: 48px 0; }
+  .update-hero { padding-top: 0; }
+  .logo { font-size: 19px; }
+  .header-inner { min-height: 58px; }
+  .header-actions { gap: 6px; }
+  .header-actions .button { min-height: 36px; padding: 6px 11px; font-size: 12px; }
+
+  h1, .docs-content h1, .update-hero h1 { font-size: clamp(30px, 9vw, 40px); overflow-wrap: break-word; }
+  h2 { font-size: 26px; }
+  h3 { font-size: 17px; }
+  p, li { font-size: 14px; }
+  .section-lead, .hero-description { font-size: 15px; }
+  code { overflow-wrap: anywhere; }
+
+  .feature-grid { grid-template-columns: minmax(0, 1fr); }
+  .feature-card { min-height: 0; }
+
+  .docs-sidebar a { font-size: 13px; }
+
+  /* kotak kode: tombol Copy di pojok, teks tidak tertimpa */
+  pre { padding: 46px 14px 14px; font-size: 12px; overflow-x: hidden; }
+  pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .copy-button { top: 8px; right: 8px; padding: 4px 8px; font-size: 11px; }
+
+  .download-panel { flex-direction: column; align-items: stretch; gap: 16px; padding: 18px; }
+  .download-panel h2 { font-size: 21px; overflow-wrap: anywhere; }
+  .download-panel .button { justify-content: center; text-align: center; }
+  .spec-table .spec-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .status-row, .community-links a { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+
+@media (max-width: 600px) {
+  .button-row { flex-direction: column; align-items: stretch; }
+  .button-row .button { justify-content: center; text-align: center; }
+}
