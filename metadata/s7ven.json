@@ -2,7 +2,7 @@
 {
   "name": "S7VEN",
   "symbol": "S7VEN",
-  "description": "S7VEN is an AI-native technology ecosystem.",
+  "description": "S7VEN is an AI-native technology ecosystem designed to bring together personal artificial intelligence, intelligent automation, decentralized finance, financial intelligence, and connected hardware into a unified environment.",
   "image": "https://raw.githubusercontent.com/m4yourlive/-s7ven-website/main/assets/s7venW-logo.png",
   "extensions": {
     "website": "https://s7ven-nine.vercel.app/",
