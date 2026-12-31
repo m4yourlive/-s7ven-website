@@ -3030,3 +3030,10 @@ body {
   .button-row { flex-direction: column; align-items: stretch; }
   .button-row .button { justify-content: center; text-align: center; }
 }
+
+/* Release 0.3.0 — documentation and checksum readability */
+.docs-content { min-width: 0; }
+.docs-content article h3 { margin-top: 28px; }
+[data-page="download"] pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+[data-page="changelog"] .release-list { color: var(--text-secondary); }
+[data-page="changelog"] .release-list li::marker { color: var(--red); }
