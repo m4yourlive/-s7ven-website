@@ -15,7 +15,7 @@
 </head>
 <body>
   <div class="announcement">
-    S7VEN 0.2.0 is now available.
+    S7VEN 0.3.0 is now available.
     <a href="#changelog">Read the release notes</a>
   </div>
 
@@ -298,7 +298,7 @@
       <section class="section architecture-section">
         <div class="architecture-topline">
           <span>02 / SYSTEM ARCHITECTURE</span>
-          <span>VERSION 0.2.0</span>
+          <span>VERSION 0.3.0</span>
         </div>
 
         <div class="architecture-heading">
@@ -366,7 +366,7 @@
 
           <div class="architecture-diagram-footer">
             <span>FIG. 002 / APPLICATION STRUCTURE</span>
-            <span>LOCAL COMPONENTS / 0.2.0</span>
+            <span>LOCAL COMPONENTS / 0.3.0</span>
           </div>
         </div>
 
@@ -395,7 +395,7 @@
             <span class="architecture-description-index">03 / LOCAL SERVICES</span>
             <h3>Model runtime and storage</h3>
             <p>
-              The default 0.2.0 setup uses Ollama to expose the local Qwen model API.
+              Local inference is supported through Ollama and llama.cpp; cloud providers are also available.
               SQLite provides the application's local database layer. Both services
               have distinct responsibilities within the system.
             </p>
@@ -449,7 +449,7 @@
 
           <div class="spec-row" role="row">
             <span role="cell">04 / LOCAL MODELS</span>
-            <strong role="cell">Qwen through Ollama</strong>
+            <strong role="cell">Ollama and llama.cpp</strong>
             <span class="spec-tag">AI</span>
           </div>
 
@@ -463,7 +463,7 @@
 
         <div class="technical-section-footer">
           <span>SOFTWARE / S7VEN</span>
-          <span>SPECIFICATION / 0.2.0</span>
+          <span>SPECIFICATION / 0.3.0</span>
           <span>END OF TECHNICAL OVERVIEW</span>
         </div>
       </section>
@@ -473,10 +473,10 @@
           <div class="cta-copy">
             <div class="cta-topline">
               <span>05 / GET STARTED</span>
-              <span>RELEASE / 0.2.0</span>
+              <span>RELEASE / 0.3.0</span>
             </div>
 
-            <p class="eyebrow">S7VEN / 0.2.0</p>
+            <p class="eyebrow">S7VEN / 0.3.0</p>
 
             <h2>Meet your new AI workspace.</h2>
 
@@ -551,7 +551,7 @@
 
             <div class="product-hero-meta">
               <span>PLATFORM / WINDOWS</span>
-              <span>RELEASE / 0.2.0</span>
+              <span>RELEASE / 0.3.0</span>
               <span>APP / DESKTOP</span>
             </div>
           </div>
@@ -790,9 +790,7 @@
               <h3>AI</h3>
               <p>
                 Connects the assistant to an AI provider and language model.
-                The default 0.2.0 setup uses Ollama with a locally running
-                Qwen model. Provider configuration and the surrounding
-                AI experience continue to evolve.
+                S7VEN supports Ollama, llama.cpp, OpenAI, Google Gemini, xAI Grok, and custom OpenAI-compatible endpoints.
               </p>
             </div>
             <span class="status status-development">In development</span>
@@ -877,7 +875,7 @@
           </div>
 
           <div class="docs-nav-group">
-            <span class="docs-nav-heading">LOCAL AI SETUP</span>
+            <span class="docs-nav-heading">AI SETUP</span>
             <a href="#docs-ollama">Ollama setup</a>
             <a href="#docs-qwen">Qwen model</a>
             <a href="#docs-config">Configuration</a>
@@ -897,38 +895,20 @@
         <div class="docs-content">
           <article data-doc="docs">
             <p class="eyebrow">GETTING STARTED</p><h1>Set up S7VEN.</h1>
-            <p class="section-lead">
-              S7VEN supports AI provider and model configuration, allowing you to connect
-              to a supported AI service and select an available model. For a local setup, S7VEN uses <code>qwen3.5:4b</code>
-              as the default model.
-
-              You will install Ollama, download the model, verify that it responds,
-              and then launch S7VEN. Completing these steps first makes it easier
-              to identify whether a problem comes from the model service or
-              the desktop application. For Cloud AI, you may need charges.
-            </p>
-
+            <p class="section-lead">Choose a local runtime or cloud AI provider. S7VEN 0.3.0 supports Ollama, llama.cpp, OpenAI, Google Gemini, xAI Grok, and custom OpenAI-compatible endpoints.</p>
             <ol class="steps-list">
-              <li>Install Ollama for Windows using its official installer.</li>
-              <li>Open PowerShell and download the model using <code>ollama pull qwen3.5:4b</code>.</li>
-              <li>Run the model with <code>ollama run qwen3.5:4b</code> and confirm that it responds.</li>
-              <li>Install S7VEN and launch it while the Ollama service is running.</li>
+              <li>Download and install S7VEN from the official release.</li>
+              <li>For local AI, install a supported runtime and obtain a compatible model. For cloud AI, obtain the provider's API credentials.</li>
+              <li>Open Settings and configure your AI provider, model, and endpoint where required.</li>
+              <li>Test the connection, save your settings, and start a conversation.</li>
             </ol>
-
-            <div class="note">
-              <strong>Before you begin</strong>
-              <p>
-                S7VEN requires a compatible AI provider to generate responses. For local inference, install Ollama and
-                download a supported model. An internet connection is required for initial downloads. Make sure your computer
-                has sufficient memory and storage for the model you intend to use.
-              </p>
-            </div>
+            <div class="note"><strong>Before you begin</strong><p>Local models require sufficient memory and storage. Cloud providers may charge for usage and receive request data. Model capabilities vary by provider and model.</p></div>
             <a class="text-link" href="#docs-ollama">Next: Ollama setup →</a>
           </article>
           <article data-doc="docs-ollama" hidden>
             <p class="eyebrow">01 / DEPENDENCY</p><h1>Ollama setup.</h1>
             <p>
-              Ollama is the local model runner used by the default S7VEN 0.2.0
+              Ollama is the local model runner used by the default S7VEN 0.3.0
               setup. It downloads model files, runs the model on your computer,
               and exposes a local API that S7VEN can connect to.
 
@@ -947,7 +927,7 @@
           <article data-doc="docs-qwen" hidden>
             <p class="eyebrow">02 / LOCAL MODEL</p><h1>Qwen model.</h1>
             <p>
-              The default model for S7VEN 0.2.0 is <code>qwen3.5:4b</code>.
+              The default model for S7VEN 0.3.0 is <code>qwen3.5:4b</code>.
               Download it using the command below.
 
               The download may take several minutes or longer depending on
@@ -978,24 +958,15 @@
           </article>
           <article data-doc="docs-config" hidden>
             <p class="eyebrow">03 / SETTINGS</p><h1>Configuration.</h1>
-            <p>
-              S7VEN 0.2.0 introduces AI configuration options that let you select an available
-              provider and model from within the application.
-
-              You normally do not need to modify these values. The
-              configuration below shows the provider, model, and endpoint
-              expected by the default setup.
-            </p>
-            <p>For the default local setup, use:</p>
-            <pre><code>Provider: ollama
-Model: qwen3.5:4b
-API endpoint: http://localhost:11434/v1</code><button class="copy-button" type="button">Copy</button></pre>
-            <p>
-              S7VEN can discover models available through Ollama, making it easier to select a model without manually entering its name.
-            </p>
-            <p>When using another provider, make sure its service is accessible and the selected model is supported. Configuration requirements may differ depending on the provider.</p>
-            <p>For your first setup, we recommend testing the default Ollama configuration before switching to another provider.</p>
-            <a class="text-link" href="#docs-help">Next: Troubleshooting →</a>
+            <p class="section-lead">Open Settings and locate AI Configuration. Choose a provider and compatible model, configure the connection, and save your preferences.</p>
+            <h3>Local AI — Ollama</h3><p>Start Ollama and select an installed model. The recommended starting model is <code>qwen3.5:4b</code>. The native Ollama service normally listens at <code>http://localhost:11434</code>.</p>
+            <h3>Local AI — llama.cpp</h3><p>Install llama.cpp separately and obtain a compatible GGUF model. Start llama-server, for example:</p>
+            <pre><code>llama-server -m model.gguf --host 127.0.0.1 --port 8080</code><button class="copy-button" type="button">Copy</button></pre>
+            <p>Select the llama.cpp runtime and configure its endpoint to match the running server. Select the model exposed by the server. S7VEN does not bundle llama.cpp or GGUF weights.</p>
+            <h3>Cloud AI</h3><p>Choose OpenAI, Google Gemini, or xAI Grok. Enter your provider API key and select an available model. For custom OpenAI-compatible services, enter the service's API base URL and required credentials.</p>
+            <div class="note"><strong>Capabilities and privacy</strong><p>Streaming, tools, vision, and other capabilities depend on the selected provider and model. Cloud requests may leave your device. Never share API keys in public issue reports.</p></div>
+            <h3>Personalization</h3><p>Use the available personality and behavior settings to customize assistant identity, response style, and instructions. Save your changes before starting a conversation.</p>
+            <a class="text-link" href="#docs-using">Next: Using S7VEN →</a>
           </article>
           <article data-doc="docs-using" hidden>
             <p class="eyebrow">04 / USER GUIDE</p>
@@ -1048,7 +1019,7 @@ API endpoint: http://localhost:11434/v1</code><button class="copy-button" type="
             <div class="note">
               <strong>Getting started</strong>
               <p>
-                Make sure Ollama/AI Cloud is running and your configured
+                Make sure your configured AI provider is reachable and your
                 model is available before starting a conversation
               </p>
             </div>
@@ -1105,7 +1076,7 @@ API endpoint: http://localhost:11434/v1</code><button class="copy-button" type="
 
             <h3>Does S7VEN require an internet connection?</h3>
             <p>
-              S7VEN can use a locally running AI provider through Ollama. An internet connection is required for
+              S7VEN can use local AI through Ollama or llama.cpp. An internet connection is required for
               initial downloads. Other providers and external services may require an active connection.
             </p>
 
@@ -1129,7 +1100,7 @@ API endpoint: http://localhost:11434/v1</code><button class="copy-button" type="
 
             <h3>Can I use a different AI model?</h3>
             <p>
-              S7VEN supports AI provider configuration.
+              S7VEN supports Ollama, llama.cpp, OpenAI, Google Gemini, xAI Grok, and custom OpenAI-compatible services.
               Model compatibility depends on the selected provider,
               its API implementation, and the application's settings.
             </p>
@@ -1164,9 +1135,9 @@ API endpoint: http://localhost:11434/v1</code><button class="copy-button" type="
 
     <div class="page" data-page="download" hidden>
       <section class="section page-intro">
-        <p class="eyebrow">04 / DOWNLOAD</p><h1>S7VEN 0.2.0</h1>
+        <p class="eyebrow">04 / DOWNLOAD</p><h1>S7VEN 0.3.0</h1>
         <p class="section-lead">
-          S7VEN 0.2.0 introduces new AI configuration and personalization capabilities to the S7VEN desktop application.
+          S7VEN 0.3.0 expands the local and cloud AI ecosystem with provider switching, model discovery, capability detection, and custom personality settings.
 
           This page provides the official Windows installer, the dependencies required to run the default local AI setup,
           and the SHA-256 checksum for verifying the integrity of your download.
@@ -1175,20 +1146,20 @@ API endpoint: http://localhost:11434/v1</code><button class="copy-button" type="
           vary depending on your selected AI model and your computer's available resources.
         </p>
         <div class="download-panel">
-          <div><span class="eyebrow">WINDOWS INSTALLER</span><h2>S7VEN-Setup.exe</h2><p>Approx. 154 MB · Windows 64-bit</p></div>
-          <a class="button button-primary" href="https://github.com/m4yourlive/s7ven/releases/download/v0.2.0/S7VEN-Setup.exe">Download installer</a>
+          <div><span class="eyebrow">WINDOWS INSTALLER</span><h2>S7VEN-Windows-x64-v0.3.0.zip</h2><p>Windows x64 installer</p></div>
+          <a class="button button-primary" href="https://github.com/m4yourlive/s7ven/releases/download/v0.3.0/S7VEN-Windows-x64-v0.3.0.zip">Download installer</a>
         </div>
         <div class="spec-table">
           <div class="spec-row"><span>System</span><span>Windows 10 or later · 64-bit</span></div>
-          <div class="spec-row"><span>Dependencies</span><span>Ollama and Qwen 3.5 4B</span></div>
+          <div class="spec-row"><span>Dependencies</span><span>Supported local runtime and model, or cloud API credentials</span></div>
           <div class="spec-row"><span>Minimum hardware</span><span>8 GB RAM (practical estimate)</span></div>
           <div class="spec-row"><span>Recommended hardware</span><span>16 GB RAM or more (practical estimate)</span></div>
-          <div class="spec-row"><span>Release</span><span>December 29, 2026</span></div>
+          <div class="spec-row"><span>Release</span><span>December 31, 2026</span></div>
         </div>
         <div class="note">
           <strong>Windows security notice</strong>
           <p>
-            The S7VEN 0.2.0 installer is currently unsigned.
+            The S7VEN 0.3.0 installer is currently unsigned.
             Windows may therefore display a SmartScreen warning
             or identify the publisher as unknown.
 
@@ -1207,8 +1178,8 @@ API endpoint: http://localhost:11434/v1</code><button class="copy-button" type="
           </p>
         </div>
         <h3>SHA-256 checksum</h3>
-        <pre><code>d2e7faff0ca56768edff1d989b80ca9fdcc101f1e8d622196d7dd1396b5da2cd</code><button class="copy-button" type="button">Copy</button></pre>
-        <p><a href="https://github.com/m4yourlive/s7ven/releases/tag/v0.2.0" target="_blank" rel="noopener noreferrer">View release and checksum file →</a></p>
+        <pre><code>efc5038d7dd6f46a19cac9928cbe6f115e3de06a28035075ed251bc4d409d5c6</code><button class="copy-button" type="button">Copy</button></pre>
+        <p><a href="https://github.com/m4yourlive/s7ven/releases/tag/v0.3.0" target="_blank" rel="noopener noreferrer">View release and checksum file →</a></p>
         <p><a href="#docs">Read the installation guide →</a></p>
       </section>
     </div>
@@ -1225,6 +1196,21 @@ API endpoint: http://localhost:11434/v1</code><button class="copy-button" type="
           together with the feature status and installation documentation
           when evaluating whether a release meets your requirements.
         </p>
+      </section>
+      <section class="section">
+        <p class="eyebrow">DECEMBER 31, 2026 / LATEST RELEASE</p>
+        <h2>0.3.0 — Universal AI Providers &amp; Model Ecosystem</h2>
+        <p>Expanded local and cloud AI support, a unified provider architecture, and greater control over the assistant experience.</p>
+        <ul class="release-list">
+          <li>Ollama and llama.cpp local runtime support.</li>
+          <li>OpenAI, Google Gemini, xAI Grok, and custom OpenAI-compatible endpoints.</li>
+          <li>Model discovery, runtime health checks, and capability detection.</li>
+          <li>Improved AI configuration, connection validation, and provider switching.</li>
+          <li>Custom personality, assistant identity, and response preferences.</li>
+          <li>Improved credential management and release packaging.</li>
+          <li>2,880 Linux tests passed; Windows x64 build and runtime smoke test completed.</li>
+        </ul>
+        <a class="text-link" href="https://github.com/m4yourlive/s7ven/releases/tag/v0.3.0" target="_blank" rel="noopener noreferrer">View GitHub release →</a>
       </section>
       <section class="section">
         <p class="eyebrow">DECEMBER 29, 2026</p>
@@ -1576,69 +1562,15 @@ API endpoint: http://localhost:11434/v1</code><button class="copy-button" type="
       <section class="section update-page">
         <div class="update-hero">
           <span class="eyebrow">S7VEN / DEVELOPMENT ROADMAP</span>
-          <span class="update-status">COMING SOON</span>
-
+          <span class="update-status">PLANNED</span>
           <h1>The next evolution.</h1>
-
-          <p class="section-lead">
-            UNIVERSAL AI PROVIDER & MODEL ECOSYSTEM
-          </p>
-
-          <div class="update-version">
-            <span>UPCOMING RELEASE</span>
-            <strong>VERSION 0.3.0</strong>
-          </div>
+          <p class="section-lead">AI AGENT ENGINE</p>
+          <div class="update-version"><span>UPCOMING RELEASE</span><strong>VERSION 0.4.0</strong></div>
         </div>
-
         <div class="update-features">
-          <article class="update-feature">
-            <span class="update-number">01</span>
-            <div>
-              <span class="eyebrow">Multi-Provider and Model Ecosystem</span>
-              <h2>Multi-model local-Cloud AI.</h2>
-              <p>
-                Switch between every local and cloud AI models
-                without being limited to a single model.
-                More flexibility and control over your local AI setup.
-              </p>
-            </div>
-            <span class="update-tag">IN DEVELOPMENT</span>
-          </article>
-
-          <article class="update-feature">
-            <span class="update-number">02</span>
-            <div>
-              <span class="eyebrow">PROFILE UI</span>
-              <h2>7 Knows who he talks with</h2>
-              <p>
-                where user can personalize their profile
-              </p>
-            </div>
-            <span class="update-tag">IN DEVELOPMENT</span>
-          </article>
-
-          <article class="update-feature">
-            <span class="update-number">03</span>
-            <div>
-              <span class="eyebrow">PERSONALIZATION</span>
-              <h2>Custom personality.</h2>
-              <p>
-                Shape how S7VEN communicates through customizable
-                personality settings, interaction styles,
-                and response preferences.
-              </p>
-            </div>
-            <span class="update-tag">IN DEVELOPMENT</span>
-          </article>
+          <article class="update-feature"><span class="update-number">01</span><div><span class="eyebrow">AI AGENTS</span><h2>Beyond conversations.</h2><p>Explore task planning, research, and controlled tool execution.</p></div><span class="update-tag">PLANNED</span></article>
         </div>
-
-        <div class="update-footer">
-          <span class="eyebrow">THE FUTURE OF S7VEN</span>
-          <p>
-            This roadmap represents planned development.
-            Features and specifications may change as the project evolves.
-          </p>
-        </div>
+        <div class="update-footer"><span class="eyebrow">THE FUTURE OF S7VEN</span><p>Planned capabilities are subject to change. No release date has been announced.</p></div>
       </section>
     </div>
   </main>
@@ -1678,7 +1610,7 @@ API endpoint: http://localhost:11434/v1</code><button class="copy-button" type="
           <a href="#disclaimer">Disclaimer</a>
         </div>
 
-        <span class="footer-version">v0.2.0</span>
+        <span class="footer-version">v0.3.0</span>
       </div>
     </div>
   </footer>
